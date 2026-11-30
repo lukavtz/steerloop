@@ -22,7 +22,7 @@
     "steerloop-gate": "./gate/steerloop-gate.mjs"
   },
   "scripts": {
-    "test": "node --test gate/steerloop-gate.test.mjs && node scripts/validate-skills.mjs",
+    "test": "node --test gate/steerloop-gate.test.mjs scripts/validate-skills.test.mjs && node scripts/validate-skills.mjs",
     "gate:install": "git config core.hooksPath .githooks",
     "gate:check": "node gate/steerloop-gate.mjs --body-file",
     "validate": "node scripts/validate-skills.mjs"

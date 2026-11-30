@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gitkeeper"
+  short_description: "Safe git and GitHub work: commits, PRs, conflicts, recovery"
