@@ -40,7 +40,7 @@ or copy `gate/steerloop-gate.mjs` into your own tooling and call it from a `comm
 
 ## Profiles
 
-Not every project needs fourteen skills. `stack.json` is the machine-readable list; these are the same groups as commands:
+Not every project needs fifteen skills. `stack.json` is the machine-readable list; these are the same groups as commands:
 
 | Profile | What it covers | Install |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ skills/craftloop/SKILL.md    the method
 skills/craftloop/references/ security rules, loaded on demand
 skills/webperf/SKILL.md      web performance router
 skills/webperf/references/   31 recipes, one per symptom
-skills/*                     fourteen skills, five original
+skills/*                     fifteen skills, four original
 scripts/validate-skills.mjs  frontmatter and stack.json check
 stack.json                   skills, profiles, origins, licenses
 THIRD_PARTY_LICENSES/        MIT texts for the vendored skills

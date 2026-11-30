@@ -8,7 +8,7 @@ compatibility: Any agent that can run shell commands. Needs git; GitHub work nee
 
 Git is the safety net. An agent that spends a user's uncommitted work, rewrites shared history, or bypasses a hook to make a task look finished has failed, however green the output.
 
-Pair with `steerloop` for the interaction gates and `craftloop` for engineering depth when both are installed.
+Pair with `steerloop` for the interaction gates and `craftloop` for engineering depth when both are installed. This skill governs git and GitHub operations: where another skill (`craftloop` §9 included) describes pushing, opening a PR or merging differently, this one wins.
 
 ## Safety policy
 
