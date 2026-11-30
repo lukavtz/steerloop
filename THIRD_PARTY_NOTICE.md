@@ -25,4 +25,4 @@ Two skills carry code that this repository does not run in CI:
 - `humanizer-ru` ships its Python scanner and metrics package verbatim. The skill falls back to manual editing when the scanner is unavailable.
 - `anatomy` ships its Node audit scripts verbatim; they need Chrome, as its own documentation states.
 
-`steerloop`, `webperf` and the gate are original to this repository. `craftloop` belongs to its author and is included with two sentences changed, noted in the README.
+`steerloop`, `webperf`, `gitkeeper` and the gate are original to this repository. `craftloop` belongs to its author and is included with two sentences changed, noted in the README.

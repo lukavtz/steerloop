@@ -6,6 +6,7 @@
   "gate": "git config core.hooksPath .githooks",
   "profiles": {
     "core": ["steerloop", "craftloop", "be-ambitious"],
+    "git": ["gitkeeper"],
     "web": ["steerloop", "craftloop", "webperf", "landing-page-design"],
     "design": ["landing-page-design", "figma-designer", "hallmark", "anatomy", "beautify-github-readme"],
     "text": ["stop-slop", "ru-text", "ru-check", "ru-score", "humanizer-ru"],
@@ -13,6 +14,7 @@
       "steerloop",
       "craftloop",
       "be-ambitious",
+      "gitkeeper",
       "webperf",
       "landing-page-design",
       "figma-designer",
@@ -29,6 +31,7 @@
   "skills": {
     "steerloop": { "origin": "original", "license": "MIT" },
     "craftloop": { "origin": "original", "license": "MIT" },
+    "gitkeeper": { "origin": "original", "license": "MIT" },
     "webperf": { "origin": "original", "license": "MIT" },
     "landing-page-design": { "origin": "elayadesign/ai-design-skills@456d9e0", "license": "MIT" },
     "figma-designer": { "origin": "elayadesign/ai-design-skills@456d9e0", "license": "MIT" },

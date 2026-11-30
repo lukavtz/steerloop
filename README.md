@@ -10,7 +10,7 @@
   <a href="#limits">Limits</a>
 </p>
 
-One commit gate and fourteen skill files for coding agents.
+One commit gate and fifteen skill files for coding agents.
 
 The gate is the part that cannot be ignored: it rejects a commit or a pull request whose message does not carry the five-key slice report. The skills describe how to produce one.
 
@@ -45,10 +45,11 @@ Not every project needs fourteen skills. `stack.json` is the machine-readable li
 | Profile | What it covers | Install |
 | --- | --- | --- |
 | core | Gates, method, deepening | `npx skills add lukavtz/steerloop --skill steerloop --skill craftloop --skill be-ambitious` |
+| git | Commits, branches, PRs, conflicts, recovery | `npx skills add lukavtz/steerloop --skill gitkeeper` |
 | web | Core plus performance and a landing page | `npx skills add lukavtz/steerloop --skill steerloop --skill craftloop --skill webperf --skill landing-page-design` |
 | design | Page, Figma, anti-slop pass, figures, README | `npx skills add lukavtz/steerloop --skill landing-page-design --skill figma-designer --skill hallmark --skill anatomy --skill beautify-github-readme` |
 | text | English and Russian prose | `npx skills add lukavtz/steerloop --skill stop-slop --skill ru-text --skill ru-check --skill ru-score --skill humanizer-ru` |
-| full | All fourteen | `npx skills add lukavtz/steerloop` |
+| full | All fifteen | `npx skills add lukavtz/steerloop` |
 
 `npm test` validates every `SKILL.md` frontmatter and checks that `stack.json` matches the tree, so a skill cannot be added without being listed.
 
@@ -73,6 +74,7 @@ npm run gate:check -- pr-body.md
 | Group | Skills | Fires when |
 | --- | --- | --- |
 | Process | `steerloop`, `craftloop`, `be-ambitious` | Every coding task; substantial work; a request worth deepening rather than enlarging |
+| Git | `gitkeeper` | Any git or GitHub operation: committing, branching, conflicts, rebasing, worktrees, recovery, PRs, reviews, releases, `gh` |
 | Web | `webperf` | A slow page, or a change touching loading, bundles, images, queries |
 | Design | `landing-page-design`, `figma-designer`, `hallmark`, `anatomy`, `beautify-github-readme` | A landing page, a Figma file, an anti-slop visual pass, an isometric figure, a repository README |
 | Prose | `stop-slop`, `ru-text`, `ru-check`, `ru-score`, `humanizer-ru` | Drafting, editing or reviewing text, in English or Russian; typography that applies to every Russian output |
