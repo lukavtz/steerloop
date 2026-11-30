@@ -1,6 +1,7 @@
 ---
 name: gitkeeper
-description: "Use for any git or GitHub operation: inspecting state, committing and splitting work, branching, merging, resolving conflicts, rebasing, worktrees, recovering lost work, pushing, pull requests, review feedback, issues, releases, and gh CLI usage. Enforces a safety policy (never destroy uncommitted work, never force-push or bypass hooks), Conventional Commits with Russian or English subjects, and structured gh output. Do not use for git theory questions that need no repository action."
+description: "Covers git and GitHub work: commits, branches, merges and conflicts, rebases, worktrees, history recovery, pull requests, review feedback, releases, and gh output. Use when a task commits or splits changes, hits a merge or rebase conflict, rewrites or pushes a branch, recovers lost commits or a deleted branch, opens or updates a PR, answers review comments, cuts a release, or reads gh output. Never destroy uncommitted work, force-push, or bypass hooks with --no-verify."
+license: MIT
 compatibility: Any agent that can run shell commands. Needs git; GitHub work needs an authenticated gh. Branching conventions, default branch, and commit language are detected from the repository, not assumed.
 ---
 
@@ -73,6 +74,25 @@ Read the one reference the task needs, not all of them.
 - Machine-readable output only: `--json` plus `--jq`. Table output is for humans and changes between releases.
 - Lists get `--paginate`. Enterprise hosts get `--hostname <host>` or `GH_HOST`.
 
+## Gotchas
+
+- `git add -p` and `git rebase -i` read from a terminal; a non-interactive shell stalls or feeds EOF and aborts. Stage explicit paths, pass `-F -` for the message, and leave `-p`/`-i` to an interactive session.
+- `--force-with-lease` rejected as `stale info` means the remote moved since the last fetch. That is the protection working, not a transient error; fetch, read the new commits, then decide. `--force` throws the check away.
+- A branch's reflog dies with the branch: after deletion `git reflog show <branch>` fails, and the commits are reachable only through `git fsck --lost-found` until gc prunes them. Create the backup branch before deleting.
+- `git restore .` restores the working tree from the index, not from HEAD: staged edits survive and later unstaged edits are lost. `git restore --staged` only unstages.
+- `git clean -fd` removes untracked files and directories but leaves ignored files (`-x`) and nested repositories (`-ff`). Run it with `-n` first; untracked work has no reflog.
+- In a conflicted merge, `git diff` prints a combined diff that hides the common base. Read `git show :1:<file>` (base), `:2:` (ours) and `:3:` (theirs).
+- A failing `git stash pop` keeps the stash entry: the restore conflicted, nothing was dropped. `git stash apply` never drops it, so prefer it while unsure.
+- `git branch -d` refuses an unmerged branch; that refusal is the check firing. `-D` deletes the last reference, so confirm with `git log <base>..<branch>` first.
+- `gh api` targets github.com even inside an Enterprise checkout, while `gh pr` and `gh issue` take the host from the remote. Pass `--hostname <host>` on every `gh api` call there.
+- `git status -sb` ahead/behind counts compare against the last fetched remote-tracking ref, so a stale `origin/*` makes them wrong. Fetch before reading them as push state.
+
 ## Done means
 
 Run `git status --porcelain=v1 --branch` after the last operation and show it. "Pushed", "created", "merged" and "passed" appear in a report only next to the command output that proves it. A blocked operation reports the exact command, the error, and what was left untouched.
+
+## Before you report
+
+- [ ] The described state matches `git status --porcelain=v1 --branch`.
+- [ ] Every command named in the report actually ran, and its output is the one reported.
+- [ ] Nothing is half-finished: no merge, rebase, cherry-pick or bisect in progress, and no staged or stashed leftovers the user did not ask for.

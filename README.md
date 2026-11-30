@@ -51,7 +51,7 @@ Not every project needs fifteen skills. `stack.json` is the machine-readable lis
 | text | English and Russian prose | `npx skills add lukavtz/steerloop --skill stop-slop --skill ru-text --skill ru-check --skill ru-score --skill humanizer-ru` |
 | full | All fifteen | `npx skills add lukavtz/steerloop` |
 
-`npm test` validates every `SKILL.md` frontmatter and checks that `stack.json` matches the tree, so a skill cannot be added without being listed.
+`npm test` validates every `SKILL.md` against the Agent Skills rules — frontmatter, a 500-line body budget, one-level references that all resolve, no placeholders — and checks that `stack.json` matches the tree, so a skill cannot be added without being listed.
 
 ## The gate
 
@@ -158,7 +158,7 @@ skills/craftloop/references/ security rules, loaded on demand
 skills/webperf/SKILL.md      web performance router
 skills/webperf/references/   31 recipes, one per symptom
 skills/*                     fifteen skills, four original
-scripts/validate-skills.mjs  frontmatter and stack.json check
+scripts/validate-skills.mjs  skill structure and stack.json check
 stack.json                   skills, profiles, origins, licenses
 THIRD_PARTY_LICENSES/        MIT texts for the vendored skills
 gate/steerloop-gate.mjs      the report validator

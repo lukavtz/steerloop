@@ -6,12 +6,12 @@ Skills vendored from other repositories. All are MIT; the license text for each 
 | --- | --- | --- | --- |
 | `landing-page-design`, `figma-designer` | elayadesign/ai-design-skills | `456d9e0` | `elaya-ai-design-skills.txt` |
 | `be-ambitious` | DannyMac180/skills | `7dc63b7` | `dannymac180-skills.txt` |
-| `hallmark` | nutlope/hallmark | `407fa68` | `nutlope-hallmark.txt` |
+| `hallmark` | nutlope/hallmark | `04977e1` | `nutlope-hallmark.txt` |
 | `stop-slop` | hardikpandya/stop-slop | `8da1f03` | `hardikpandya-stop-slop.txt` |
 | `anatomy` | wheresryan22/anatomy | `1482e84` | `wheresryan22-anatomy.txt` |
-| `beautify-github-readme` | oil-oil/beautify-github-readme | `d6562a5` | `oil-oil-beautify-github-readme.txt` |
+| `beautify-github-readme` | oil-oil/beautify-github-readme | `fcdb950` | `oil-oil-beautify-github-readme.txt` |
 | `ru-text`, `ru-check`, `ru-score` | talkstream/ru-text | `e398aec` | `talkstream-ru-text.txt` |
-| `humanizer-ru` | ilyautov/humanizer-ru | `b6df5d9` | `ilyautov-humanizer-ru.txt` |
+| `humanizer-ru` | ilyautov/humanizer-ru | `7374133` | `ilyautov-humanizer-ru.txt` |
 
 Files are copied verbatim and not modified here.
 
